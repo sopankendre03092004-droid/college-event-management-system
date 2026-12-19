@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Event Management</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>College Event Management System</h1>
+    <p>Plan and manage your college events</p>
+</header>
+
+<main class="container">
+
+    <h2>Dashboard Overview</h2>
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>Total Events</h3>
+            <h1>{{ total_events }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Budget</h3>
+            <h1>₹{{ "%.2f"|format(total_budget) }}</h1>
+        </div>
+
+    </section>
+
+    <a class="add-button" href="{{ url_for('add_event') }}">
+        + Add New Event
+    </a>
+
+    <h2>College Events</h2>
+
+    <table>
+        <tr>
+            <th>Event Name</th>
+            <th>Date</th>
+            <th>Venue</th>
+            <th>Budget</th>
+        </tr>
+
+        {% for event in events %}
+        <tr>
+            <td>{{ event.name }}</td>
+            <td>{{ event.date }}</td>
+            <td>{{ event.venue }}</td>
+            <td>₹{{ event.budget }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">No events added yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</main>
+
+</body>
+</html>
