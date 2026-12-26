@@ -1,14 +1,21 @@
 
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
+import os
 
 app = Flask(__name__)
 
+# Database path
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE = os.path.join(BASE_DIR, "events.db")
+
+
 # Database connection
 def get_db_connection():
-    conn = sqlite3.connect("events.db")
+    conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     return conn
+
 
 # Create database table
 def init_db():
@@ -27,6 +34,11 @@ def init_db():
     conn.commit()
     conn.close()
 
+
+# Initialize database when application loads
+init_db()
+
+
 # Dashboard
 @app.route("/")
 def home():
@@ -37,7 +49,6 @@ def home():
     ).fetchall()
 
     total_events = len(events)
-
     total_budget = sum(event["budget"] for event in events)
 
     conn.close()
@@ -48,6 +59,7 @@ def home():
         total_events=total_events,
         total_budget=total_budget
     )
+
 
 # Add event
 @app.route("/add-event", methods=["GET", "POST"])
@@ -63,7 +75,8 @@ def add_event():
         conn = get_db_connection()
 
         conn.execute(
-            "INSERT INTO events (name, date, venue, budget) VALUES (?, ?, ?, ?)",
+            """INSERT INTO events (name, date, venue, budget)
+               VALUES (?, ?, ?, ?)""",
             (name, date, venue, budget)
         )
 
@@ -76,5 +89,4 @@ def add_event():
 
 
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=True)
+    app.run(debug=False)
