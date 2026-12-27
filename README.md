@@ -127,3 +127,6 @@ Sopan Kendre
 ## License
 
 For educational and learning purposes.
+
+
+Deployment automation: GitHub Actions with AWS EC2 self-hosted runner.
