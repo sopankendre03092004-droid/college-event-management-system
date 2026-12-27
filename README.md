@@ -1,132 +1,88 @@
-# college-event-management-system
-A web-based system to manage college events, tasks and budgets.
-
-# College Event Management System
-
-A beginner-friendly web application developed using Python Flask
-to manage college events, tasks and budgets.
+# College Event Management System – AWS DevOps Project
 
 ## Project Overview
 
-The College Event Management System helps students organize
-and manage college events in one place.
+A College Event Management web application developed using Python Flask, HTML, CSS and SQLite, deployed on AWS EC2 with automated deployment using GitHub Actions.
 
-Users can add college events and maintain important event
-information such as event name, date, venue and budget.
+The project demonstrates cloud hosting, Linux server administration, reverse proxy configuration and CI/CD automation.
 
-## Technologies Used
+## Architecture
 
-- Python
-- Flask
-- HTML
-- CSS
-- SQLite
-- Git and GitHub
-- Visual Studio Code
+![AWS DevOps Architecture](architecture/aws-devops-architecture.png)
 
-## Features
+## Technology Stack
 
-- Add new college events
-- Store event details
-- View all registered events
-- Display total number of events
-- Calculate total event budget
-- Simple and user-friendly dashboard
+- AWS EC2 – Cloud hosting
+- Ubuntu Linux – Server operating system
+- Python Flask – Web application framework
+- SQLite – Database
+- Nginx – Reverse proxy
+- Gunicorn – WSGI application server
+- Git and GitHub – Version control
+- GitHub Actions – CI/CD automation
+- Self-hosted GitHub Actions Runner – Executes deployment jobs on EC2
 
-## Project Structure
+## Application Features
 
-```text
-college-event-management/
-│
-├── app.py
-├── events.db
-├── templates/
-│   ├── index.html
-│   └── add_event.html
-│
-├── static/
-│   └── style.css
-│
-├── README.md
-└── .gitignore
-```
+- Add and manage college events.
+- View registered events.
+- Display total event count.
+- Display total event budget.
+- Store event information in SQLite.
 
-## Installation and Setup
+## Deployment Workflow
 
-### 1. Clone the repository
+1. Developer updates application code.
+2. Code is pushed to the GitHub main branch.
+3. GitHub Actions triggers the deployment workflow.
+4. The EC2 self-hosted runner executes deployment commands.
+5. Latest code is pulled from GitHub.
+6. Gunicorn service is restarted.
+7. Updated application becomes available through Nginx.
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
+## Screenshots
 
-### 2. Navigate to the project folder
+### Live Application
+![Live Dashboard](screenshots/live-dashboard.png)
 
-```bash
-cd college-event-management-system
-```
+### AWS EC2
+![AWS EC2](screenshots/aws-ec2.png)
 
-### 3. Create a virtual environment
+### Nginx
+![Nginx Status](screenshots/nginx-status.png)
 
-```bash
-python -m venv venv
-```
+### Gunicorn
+![Gunicorn Status](screenshots/gunicorn-status.png)
 
-### 4. Activate virtual environment
+### GitHub Repository
+![GitHub Repository](screenshots/github-repository.png)
 
-For Windows PowerShell:
+### Self-hosted Runner
+![Self Hosted Runner](screenshots/self-hosted-runner.png)
 
-```powershell
-.\venv\Scripts\Activate.ps1
-```
+### Successful GitHub Actions Deployment
+![GitHub Actions](screenshots/github-actions-success.png)
 
-### 5. Install Flask
+### Database Persistence
+![Event Persistence](screenshots/event-persistence.png)
 
-```bash
-python -m pip install flask
-```
+## Project Deployment
 
-### 6. Run the application
+The Flask application is hosted on AWS EC2 and served through Nginx and Gunicorn.
 
-```bash
-python app.py
-```
+The GitHub Actions workflow automates deployment whenever code is pushed to the main branch.
 
-### 7. Open in browser
+## Key Learning Outcomes
 
-```text
-http://127.0.0.1:5000
-```
-
-## Database
-
-This project uses SQLite to store college event information.
-
-The database table stores:
-
-- Event ID
-- Event Name
-- Event Date
-- Venue
-- Budget
-
-The database is automatically created when the application starts.
-
-## Future Improvements
-
-- Edit and delete events
-- Task assignment
-- Deadline management
-- Budget tracking
-- User authentication
-- Event progress tracking
+- AWS EC2 provisioning and Linux administration.
+- Deploying Flask applications on cloud infrastructure.
+- Configuring Nginx and Gunicorn.
+- Implementing GitHub Actions CI/CD.
+- Configuring and managing a self-hosted runner.
+- Monitoring application and system services.
 
 ## Author
 
-Sopan Kendre
+College Event Management System – AWS DevOps Deployment Project.
 
-## License
-
-For educational and learning purposes.
-
-
-Deployment automation: GitHub Actions with AWS EC2 self-hosted runner.
+**Note:** This is an educational portfolio project. Review security, backups and production requirements before using it for real college operations.
