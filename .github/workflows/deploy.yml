@@ -1,0 +1,22 @@
+
+name: College Event Management Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deployment-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify project files
+        run: |
+          test -f app.py
+          test -d templates
+          test -d static
+          echo "Project files verified successfully!"
